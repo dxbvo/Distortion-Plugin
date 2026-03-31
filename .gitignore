@@ -1,0 +1,26 @@
+# Build folders
+build-xcode/
+build/
+build-ninja/
+*.a
+*.o
+*.obj
+*.dylib
+*.so
+*.vcxproj.user
+
+# JUCE / plugin outputs
+*.app
+*.vst3
+*.component
+
+# macOS
+.DS_Store
+
+# VS Code (optional)
+.vscode/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
