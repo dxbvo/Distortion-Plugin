@@ -4,8 +4,6 @@
 
 A real-time audio distortion plugin built with JUCE and modern C++, featuring a custom GUI and a flexible DSP architecture for waveshaping experiments.
 
----
-
 ## ✨ Features
 
 * Real-time audio processing
@@ -13,8 +11,6 @@ A real-time audio distortion plugin built with JUCE and modern C++, featuring a 
 * Custom rotary knob UI (JUCE LookAndFeel)
 * Standalone application + plugin formats (VST3, AU)
 * Designed for extensible DSP experimentation (e.g. oversampling, alternative waveshapers)
-
----
 
 ## 🛠️ Tech Stack
 
@@ -24,38 +20,42 @@ A real-time audio distortion plugin built with JUCE and modern C++, featuring a 
 * Ninja (fast builds)
 * VS Code / Xcode
 
----
+## 🚀 Build Instructions
+
+Here you go — clean, copy-paste ready Markdown:
 
 ## 🚀 Build Instructions
 
-### 1. Clone repository (with JUCE submodule)
+### 1. Clone the repository (including JUCE)
 
 ```bash
-git clone --recursive <your-repo-url>
-cd DistortionPlugin
+git clone --recurse-submodules https://github.com/dxbvo/Distortion-Plugin.git
+cd Distortion-Plugin
 ```
 
-### 2. Configure (Ninja)
+> If you already cloned without submodules:
+>
+> ```bash
+> git submodule update --init --recursive
+> ```
+
+### 2. Configure the project (CMake + Ninja)
 
 ```bash
-cmake -B build-ninja -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 ```
 
 ### 3. Build
 
 ```bash
-cmake --build build-ninja
+cmake --build build
 ```
-
----
 
 ## ▶️ Run (Standalone)
 
 ```bash
 open build-ninja/DistortionPlugin_artefacts/Standalone/DistortionPlugin.app
 ```
-
----
 
 ## 🎧 Plugin Installation
 
@@ -68,8 +68,6 @@ After building, plugin formats are generated automatically:
   `~/Library/Audio/Plug-Ins/VST3`
 
 You can load the plugin in your DAW (e.g. Logic Pro, Ableton Live).
-
----
 
 ## 🧠 DSP Overview
 
@@ -84,8 +82,6 @@ Future improvements:
 * Oversampling to reduce aliasing
 * Alternative waveshapers (soft/hard clipping, asymmetric distortion)
 * Tone shaping filters
-
----
 
 ## 📂 Project Structure
 
